@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071210">
+  <meta name="description" content="Луми живёт в твоём телефоне. Глаза, прикосновения и маленькие сценки работают без аккаунта.">
+  <title>Луми · LUMI Pocket</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <button id="settings" title="Режим и настройки"><strong>луми</strong><span id="mode">Pocket</span><svg><use href="#down"/></svg></button>
+      <div class="top">
+        <button id="quiet" title="Только глаза" aria-label="Только глаза" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+        <button id="nap" title="Сон" aria-label="Сон" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+      </div>
+    </header>
+    <button id="stage" aria-label="Погладить Луми"><canvas id="eyes"></canvas></button>
+    <div id="caption"><div id="says" aria-live="polite">Привет. Я Луми.</div>
+      <div id="hint">Погладь меня между глаз</div>
+    </div>
+    <nav aria-label="Действия">
+      <button id="show"><svg><use href="#spark"/></svg>Сценки</button>
+      <button id="see"><svg><use href="#camera"/></svg><span>Зрение</span></button>
+      <button id="talk"><svg><use href="#bubble"/></svg>Диалог</button>
+      <button id="hear"><svg><use href="#wave"/></svg>Голос</button>
+      <button id="drive"><svg><use href="#tracks"/></svg>Rover</button>
+    </nav>
+    <button id="exitFocus" hidden>Вернуть кнопки</button>
+    <video id="input" hidden playsinline muted></video>
+  </main>
+  <dialog id="panel" aria-labelledby="heading">
+    <div class="bar"><h1 id="heading"></h1><button id="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button></div>
+    <div id="content">
+      <section id="gallery" hidden><div class="tabs" id="tabs"></div><div class="grid" id="choices"></div></section>
+      <section id="prefs" hidden>
+        <div class="tabs"><button id="pocket">Pocket</button><button id="home">Home</button></div>
+        <p id="modeNote"></p>
+        <label class="row"><input type="checkbox" id="motion">Спокойный режим без анимации</label>
+        <label class="row"><input type="checkbox" id="remember">Помнить настроение на устройстве</label>
+        <button id="forget" class="link">Сбросить настроение и очистить диалог</button>
+        <p id="state"></p>
+        <p id="install"></p>
+        <p>Луми 0.1.0 · <a href="https://github.com/jetmil/LUMI" target="_blank" rel="noopener noreferrer">Исходный код и инструкция</a></p>
+      </section>
+      <section id="chat" hidden>
+        <div id="log" role="log"></div>
+        <form id="form"><input id="line" placeholder="Напиши Луми" aria-label="Сообщение" maxlength="1200" autocomplete="off" required>
+        <button class="primary" id="send" aria-label="Отправить"><svg><use href="#arrow"/></svg></button></form>
+        <small id="chatNote"></small>
+      </section>
+      <section id="sight" hidden>
+        <p>Луми повторяет улыбку и моргание. Покажи ладонь, а затем два пальца. Подержи каждый жест две секунды.</p>
+        <p>При первом включении загрузятся модели и среда MediaPipe с Google и jsDelivr, около 52 МБ. Кадры обрабатываются на устройстве. При уходе со страницы камера выключится.</p>
+        <button class="primary" id="cam">Загрузить и включить</button>
+        <p id="camNote" role="status"></p>
+      </section>
+      <section id="voice" hidden>
+        <label class="row"><input type="checkbox" id="readAloud">Читать ответы голосом устройства</label>
+        <p id="voiceNote"></p>
+        <p>Для голосового ввода браузер может передать запись своей службе распознавания. Микрофон включается на одну фразу.</p>
+        <button class="primary" id="dictate">Продиктовать сообщение</button>
+        <p id="micNote" role="status"></p>
+      </section>
+      <section id="rover" hidden>
+        <div id="field">
+          <svg viewBox="-140 -84 280 168" role="img" aria-label="Полигон и гусеничная платформа, вид сверху">
+            <defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".72" fill="#446460"/></pattern>
+            <pattern id="grip" width="10" height="4" patternUnits="userSpaceOnUse"><rect width="10" height="3" rx="1" fill="#849d96"/></pattern></defs>
+            <rect x="-140" y="-84" width="280" height="168" fill="url(#grid)"/>
+            <g id="chassis">
+              <g fill="url(#grip)" stroke="#81948d" stroke-width=".7"><rect x="-18" y="-20" width="8" height="40" rx="3"/><rect x="10" y="-20" width="8" height="40" rx="3"/></g>
+              <rect x="-12" y="-17" width="24" height="34" rx="6" fill="#b9ddcf"/>
+              <rect x="-10" y="-15" width="20" height="17" rx="4" fill="#132925"/>
+              <g fill="#c1ff9c"><rect x="-7" y="-11" width="6" height="9" rx="2"/><rect x="1" y="-11" width="6" height="9" rx="2"/><path d="M-5-23 0-28 5-23Z"/></g>
+              <path d="M-6 7H6M-6 10H6" stroke="#4c685e" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="controls">
+          <button data-drive="left" aria-label="Влево">↶</button><button data-drive="forward" aria-label="Вперёд">↑</button>
+          <button data-drive="reverse" aria-label="Назад">↓</button><button data-drive="right" aria-label="Вправо">↷</button>
+          <button id="reset">В центр</button>
+        </div>
+        <small id="odometer"></small>
+        <label class="row"><input type="checkbox" id="follow">Поворачивать за лицом</label>
+        <small id="roverNote">Удерживай стрелки. Модель движется только на экране.</small>
+      </section>
+    </div>
+  </dialog>
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="m10 3 2.4 6.7L19 12l-6.6 2.3L10 21l-2.4-6.7L1 12l6.6-2.3ZM19 2v5m-2.5-2.5h5m-2 12v4m-2-2h4"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M5 6h2l2-3h6l2 3h2a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Z"/><circle cx="12" cy="12.5" r="4"/></symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11a9 8 0 0 1-9 8c-1.6 0-3-.2-4-.7L3 20l1.5-4.4A9 8 0 1 1 21 11Z"/><path d="M8 11h.2M12 11h.2M16 11h.2" stroke-width="2.6"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-13v8m4-6v4"/></symbol>
+    <symbol id="tracks" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="4"/><path d="M7 12V6q5-4 10 0v6M6 16h.1m5.9 0h.1m5.9 0h.1" stroke-width="2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <script type="module" src="app.js"></script>
+</body></html>
